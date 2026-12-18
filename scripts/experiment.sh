@@ -5,6 +5,8 @@
 set -euo pipefail
 RUNS=${1:-5}
 mkdir -p results
+# This script produces one comparable pair of scenarios per invocation.
+: > results/results.csv
 run_bench() {  # $1 = label
   docker compose run --rm -T client python -m tests.benchmark \
       --a-host mail-a --a-port 2525 --b-host mail-b --b-port 2525 \
