@@ -11,11 +11,13 @@ run_bench() {  # $1 = label
       --label "$1" --runs "$RUNS" --out /app/results/results.csv
 }
 capture_start() {  # $1 = file name
-  docker compose exec -d mail-a tcpdump -i eth0 -U -w "/tmp/$1" "tcp port 2525 or udp port 53"
+  docker compose exec -d mail-a sh -c \
+    'tcpdump -i eth0 -U -w "$1" "tcp port 2525 or udp port 53" & echo $! > /tmp/tcpdump.pid' sh "/tmp/$1"
   sleep 1
 }
 capture_stop() {  # $1 = file name
-  docker compose exec mail-a pkill tcpdump || true; sleep 1
+  docker compose exec mail-a sh -c 'kill -INT "$(cat /tmp/tcpdump.pid)"; rm -f /tmp/tcpdump.pid'
+  sleep 1
   docker compose cp "mail-a:/tmp/$1" "results/$1"
 }
 
