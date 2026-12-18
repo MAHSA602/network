@@ -17,7 +17,7 @@ import uuid
 
 from client.client import ClientError, MiniMailClient
 from common.protocol import encode_message, recv_message, send_message, split_address
-from mailserver.dns_client import Resolver, DnsError
+from mailserver.dns_client import Resolver, DnsError, _encode_name
 from mailserver.server import MailServer
 from nameserver.server import NameServer
 
@@ -31,6 +31,15 @@ class AddressValidation(unittest.TestCase):
                         "alice@bad_label.test", "alice@é.test", "alice@" + "a" * 64 + ".test"):
             with self.subTest(address=address):
                 self.assertIsNone(split_address(address))
+
+
+class DnsNameEncoding(unittest.TestCase):
+    def test_dns_query_names_obey_wire_limits(self):
+        self.assertTrue(_encode_name("mail.example.test.").endswith(b"\0"))
+        for name in ("bad..test", "-bad.test", "bad-.test", "a" * 64 + ".test",
+                     ".".join(["a" * 63] * 4)):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                _encode_name(name)
 
 
 def raw_conn(ip):
