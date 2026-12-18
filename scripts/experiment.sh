@@ -4,6 +4,10 @@
 # Usage: ./scripts/experiment.sh [runs]       (needs `docker compose up -d --build` first)
 set -euo pipefail
 RUNS=${1:-5}
+if [[ ! "$RUNS" =~ ^[1-9][0-9]*$ ]]; then
+  echo "runs must be a positive integer" >&2
+  exit 2
+fi
 mkdir -p results
 # This script produces one comparable pair of scenarios per invocation.
 : > results/results.csv
