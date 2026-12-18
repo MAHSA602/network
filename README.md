@@ -31,6 +31,7 @@ saved to `downloads/<msg_id>/` only after size and SHA-256 are verified.
 
 ```bash
 python -m unittest tests.test_system -v        # no Docker needed (loopback 127.0.0.x), ~17 s
+docker compose run --rm --no-deps client python -m unittest tests.test_system -v  # same suite in Docker
 python -m tests.interop_reference              # needs docker compose up; talks to c.test (reference)
 ./scripts/outage_test.sh                       # destination down -> 451, back up -> delivered
 ./scripts/experiment.sh 5                      # part 4: 1 MiB normal vs 10 ms + 1 % loss, pcaps, results.csv
