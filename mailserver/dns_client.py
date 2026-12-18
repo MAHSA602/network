@@ -2,6 +2,7 @@
 import logging
 import os
 import random
+import re
 import socket
 import struct
 import threading
@@ -23,13 +24,23 @@ class DnsError(Exception):
 
 
 def _encode_name(name):
+    if not isinstance(name, str) or not name:
+        raise ValueError("bad DNS name")
+    if name.endswith("."):
+        name = name[:-1]
     out = bytearray()
-    for label in name.rstrip(".").split("."):
-        raw = label.encode("ascii")
-        if not 0 < len(raw) <= 63:
+    for label in name.lower().split("."):
+        try:
+            raw = label.encode("ascii")
+        except UnicodeEncodeError as exc:
+            raise ValueError("DNS name must be ASCII") from exc
+        if (not 0 < len(raw) <= 63 or
+                not re.fullmatch(rb"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", raw)):
             raise ValueError("bad label")
         out.append(len(raw))
         out.extend(raw)
+    if len(out) + 1 > 255:
+        raise ValueError("DNS name too long")
     out.append(0)
     return bytes(out)
 
