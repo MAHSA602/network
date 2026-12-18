@@ -68,9 +68,10 @@ connection cut during relay (451).
 
 * No congestion-control work (not required). No TLS. No per-user quotas. A single MX
   (lowest preference) is tried, no fallback to other MX records or to an implicit A record.
-* Pcap files and the traffic report must be produced from your own run of
-  `scripts/experiment.sh` (see `results/report_template.md`).
+* The checked-in `results/network_report.md` and `results/network_report.pdf` document the latest
+  five-run experiment and packet evidence. Reproduce the measurements with `scripts/experiment.sh 5`.
 
 ## Repository hygiene
 
-`downloads/`, `data/`, temp files and Docker volumes are git-ignored. Commit `results/results.csv`.
+`downloads/`, `data/`, temp files and Docker volumes are git-ignored. Submitted measurements,
+packet captures, report, and verification evidence are in `results/`.

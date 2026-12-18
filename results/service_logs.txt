@@ -1,0 +1,361 @@
+reference-1   | 2026-12-18 12:38:31,357 [c.test] INFO created account carol@c.test
+nameserver-1  | 2026-12-18 12:38:31,925 INFO nameserver: zone loaded: 6 record sets from /app/zones.txt
+reference-1   | 2026-12-18 12:38:31,424 [c.test] INFO created account dave@c.test
+reference-1   | 2026-12-18 12:38:31,424 [c.test] INFO reference server for c.test listening on 0.0.0.0:2525 (TCP), name server 10.0.0.10:53
+reference-1   | 2026-12-18 12:38:40,239 [c.test] INFO 10.0.0.20:41626 connected
+nameserver-1  | 2026-12-18 12:38:31,926 INFO nameserver: name server listening on 0.0.0.0:53/udp
+nameserver-1  | 2026-12-18 12:38:40,335 INFO nameserver: query c.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,297 [c.test] INFO 10.0.0.20:41626 [carol@c.test] LOGIN -> 200
+nameserver-1  | 2026-12-18 12:38:40,351 INFO nameserver: query mail.c.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,352 [c.test] INFO 10.0.0.2:47214 connected
+reference-1   | 2026-12-18 12:38:40,352 [c.test] INFO 10.0.0.2:47214 [server a.test] HELLO -> 200
+nameserver-1  | 2026-12-18 12:38:40,399 INFO nameserver: query a.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,367 [c.test] INFO 10.0.0.2:47214 [server a.test] RELAY -> 250
+nameserver-1  | 2026-12-18 12:38:40,402 INFO nameserver: query mail.a.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,368 [c.test] INFO 10.0.0.2:47214 closing: client closed the connection
+nameserver-1  | 2026-12-18 12:40:26,147 INFO nameserver: query c.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,368 [c.test] INFO 10.0.0.2:47214 disconnected
+reference-1   | 2026-12-18 12:38:40,372 [c.test] INFO 10.0.0.2:47216 connected
+nameserver-1  | 2026-12-18 12:40:26,150 INFO nameserver: query mail.c.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,372 [c.test] INFO 10.0.0.2:47216 [server a.test] HELLO -> 200
+nameserver-1  | 2026-12-18 12:40:26,198 INFO nameserver: query a.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,373 [c.test] INFO 10.0.0.2:47216 [server a.test] RELAY -> 202
+reference-1   | 2026-12-18 12:38:40,374 [c.test] INFO 10.0.0.2:47216 RELAY 7c524404-4c93-4024-9e0f-6fe36f17fd81: received 1 attachment(s), 200000 bytes, hashes OK
+nameserver-1  | 2026-12-18 12:40:26,199 INFO nameserver: query mail.a.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,379 [c.test] INFO 10.0.0.2:47216 [server a.test] RELAY -> 250
+nameserver-1  | 2026-12-18 12:40:44,950 INFO nameserver: query b.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,380 [c.test] INFO 10.0.0.2:47216 closing: client closed the connection
+reference-1   | 2026-12-18 12:38:40,380 [c.test] INFO 10.0.0.2:47216 disconnected
+nameserver-1  | 2026-12-18 12:40:44,951 INFO nameserver: query mail.b.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,381 [c.test] INFO 10.0.0.20:41626 [carol@c.test] LIST -> 200
+nameserver-1  | 2026-12-18 12:41:24,361 INFO nameserver: query b.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,390 [c.test] INFO 10.0.0.20:41626 [carol@c.test] FETCH -> 200
+reference-1   | 2026-12-18 12:38:40,394 [c.test] INFO 10.0.0.20:41626 [carol@c.test] FETCH -> 200
+nameserver-1  | 2026-12-18 12:41:24,362 INFO nameserver: query mail.b.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,396 [c.test] INFO 10.0.0.20:41626 [carol@c.test] FETCH sent 1 attachment(s) of 7c524404-4c93-4024-9e0f-6fe36f17fd81
+nameserver-1  | 2026-12-18 12:43:16,963 INFO nameserver: query b.test MX -> NOERROR, 1 answer(s)
+nameserver-1  | 2026-12-18 12:43:16,965 INFO nameserver: query mail.b.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,401 [c.test] INFO query a.test MX -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:38:40,403 [c.test] INFO query mail.a.test A -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:38:40,403 [c.test] INFO relaying 480a44e9-76e2-409b-b86d-2eac6f658518 to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:38:40,463 [c.test] INFO relay of 480a44e9-76e2-409b-b86d-2eac6f658518 accepted by mail.a.test
+nameserver-1  | 2026-12-18 12:50:56,792 INFO nameserver: query c.test MX -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,465 [c.test] INFO 10.0.0.20:41626 [carol@c.test] SEND -> 200
+nameserver-1  | 2026-12-18 12:50:56,793 INFO nameserver: query mail.c.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,472 [c.test] INFO 10.0.0.20:41626 [carol@c.test] SEND -> 202
+nameserver-1  | 2026-12-18 12:50:56,881 INFO nameserver: query a.test MX -> NOERROR, 1 answer(s)
+nameserver-1  | 2026-12-18 12:50:56,883 INFO nameserver: query mail.a.test A -> NOERROR, 1 answer(s)
+reference-1   | 2026-12-18 12:38:40,480 [c.test] INFO 10.0.0.20:41626 SEND 8cbb6349-63b6-4362-91d5-40905b181c71: received 1 attachment(s), 200000 bytes, hashes OK
+reference-1   | 2026-12-18 12:38:40,480 [c.test] INFO cache hit a.test MX
+reference-1   | 2026-12-18 12:38:40,481 [c.test] INFO cache hit mail.a.test A
+reference-1   | 2026-12-18 12:38:40,481 [c.test] INFO relaying 8cbb6349-63b6-4362-91d5-40905b181c71 to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:38:40,500 [c.test] INFO relay of 8cbb6349-63b6-4362-91d5-40905b181c71 accepted by mail.a.test
+reference-1   | 2026-12-18 12:38:40,501 [c.test] INFO 10.0.0.20:41626 [carol@c.test] SEND -> 200
+reference-1   | 2026-12-18 12:38:40,523 [c.test] INFO 10.0.0.20:41626 closing: client closed the connection
+reference-1   | 2026-12-18 12:38:40,524 [c.test] INFO 10.0.0.20:41626 disconnected
+reference-1   | 2026-12-18 12:40:26,077 [c.test] INFO 10.0.0.20:46862 connected
+reference-1   | 2026-12-18 12:40:26,145 [c.test] INFO 10.0.0.20:46862 [carol@c.test] LOGIN -> 200
+reference-1   | 2026-12-18 12:40:26,151 [c.test] INFO 10.0.0.2:44642 connected
+reference-1   | 2026-12-18 12:40:26,152 [c.test] INFO 10.0.0.2:44642 [server a.test] HELLO -> 200
+reference-1   | 2026-12-18 12:40:26,167 [c.test] INFO 10.0.0.2:44642 [server a.test] RELAY -> 250
+reference-1   | 2026-12-18 12:40:26,167 [c.test] INFO 10.0.0.2:44642 closing: client closed the connection
+reference-1   | 2026-12-18 12:40:26,168 [c.test] INFO 10.0.0.2:44642 disconnected
+reference-1   | 2026-12-18 12:40:26,172 [c.test] INFO 10.0.0.2:44644 connected
+reference-1   | 2026-12-18 12:40:26,173 [c.test] INFO 10.0.0.2:44644 [server a.test] HELLO -> 200
+reference-1   | 2026-12-18 12:40:26,174 [c.test] INFO 10.0.0.2:44644 [server a.test] RELAY -> 202
+reference-1   | 2026-12-18 12:40:26,177 [c.test] INFO 10.0.0.2:44644 RELAY e0dc21ba-fcf0-429d-9a21-3bc5286c276e: received 1 attachment(s), 200000 bytes, hashes OK
+reference-1   | 2026-12-18 12:40:26,182 [c.test] INFO 10.0.0.2:44644 [server a.test] RELAY -> 250
+reference-1   | 2026-12-18 12:40:26,182 [c.test] INFO 10.0.0.2:44644 closing: client closed the connection
+reference-1   | 2026-12-18 12:40:26,182 [c.test] INFO 10.0.0.2:44644 disconnected
+reference-1   | 2026-12-18 12:40:26,189 [c.test] INFO 10.0.0.20:46862 [carol@c.test] FETCH -> 200
+reference-1   | 2026-12-18 12:40:26,193 [c.test] INFO 10.0.0.20:46862 [carol@c.test] FETCH -> 200
+reference-1   | 2026-12-18 12:40:26,195 [c.test] INFO 10.0.0.20:46862 [carol@c.test] FETCH sent 1 attachment(s) of e0dc21ba-fcf0-429d-9a21-3bc5286c276e
+reference-1   | 2026-12-18 12:40:26,198 [c.test] INFO query a.test MX -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:40:26,199 [c.test] INFO query mail.a.test A -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:40:26,199 [c.test] INFO relaying bf035c46-96d8-44fc-a658-6c37ab2dc7eb to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:40:26,230 [c.test] INFO relay of bf035c46-96d8-44fc-a658-6c37ab2dc7eb accepted by mail.a.test
+reference-1   | 2026-12-18 12:40:26,231 [c.test] INFO 10.0.0.20:46862 [carol@c.test] SEND -> 200
+reference-1   | 2026-12-18 12:40:26,237 [c.test] INFO 10.0.0.20:46862 [carol@c.test] SEND -> 202
+reference-1   | 2026-12-18 12:40:26,243 [c.test] INFO 10.0.0.20:46862 SEND 6dafc034-1bd0-406c-8cd3-5fe02dbe3937: received 1 attachment(s), 200000 bytes, hashes OK
+reference-1   | 2026-12-18 12:40:26,243 [c.test] INFO cache hit a.test MX
+reference-1   | 2026-12-18 12:40:26,243 [c.test] INFO cache hit mail.a.test A
+reference-1   | 2026-12-18 12:40:26,243 [c.test] INFO relaying 6dafc034-1bd0-406c-8cd3-5fe02dbe3937 to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:40:26,261 [c.test] INFO relay of 6dafc034-1bd0-406c-8cd3-5fe02dbe3937 accepted by mail.a.test
+reference-1   | 2026-12-18 12:40:26,262 [c.test] INFO 10.0.0.20:46862 [carol@c.test] SEND -> 200
+reference-1   | 2026-12-18 12:40:26,305 [c.test] INFO 10.0.0.20:46862 closing: client closed the connection
+reference-1   | 2026-12-18 12:40:26,305 [c.test] INFO 10.0.0.20:46862 disconnected
+reference-1   | 2026-12-18 12:50:56,746 [c.test] INFO 10.0.0.20:55960 connected
+reference-1   | 2026-12-18 12:50:56,791 [c.test] INFO 10.0.0.20:55960 [carol@c.test] LOGIN -> 200
+reference-1   | 2026-12-18 12:50:56,806 [c.test] INFO 10.0.0.2:59078 connected
+reference-1   | 2026-12-18 12:50:56,807 [c.test] INFO 10.0.0.2:59078 [server a.test] HELLO -> 200
+reference-1   | 2026-12-18 12:50:56,822 [c.test] INFO 10.0.0.2:59078 [server a.test] RELAY -> 250
+reference-1   | 2026-12-18 12:50:56,823 [c.test] INFO 10.0.0.2:59078 closing: client closed the connection
+reference-1   | 2026-12-18 12:50:56,823 [c.test] INFO 10.0.0.2:59078 disconnected
+reference-1   | 2026-12-18 12:50:56,829 [c.test] INFO 10.0.0.2:59088 connected
+reference-1   | 2026-12-18 12:50:56,829 [c.test] INFO 10.0.0.2:59088 [server a.test] HELLO -> 200
+reference-1   | 2026-12-18 12:50:56,830 [c.test] INFO 10.0.0.2:59088 [server a.test] RELAY -> 202
+reference-1   | 2026-12-18 12:50:56,832 [c.test] INFO 10.0.0.2:59088 RELAY 2f9754fe-9df5-4bee-be29-ca174eddc1d4: received 1 attachment(s), 200000 bytes, hashes OK
+reference-1   | 2026-12-18 12:50:56,851 [c.test] INFO 10.0.0.2:59088 [server a.test] RELAY -> 250
+reference-1   | 2026-12-18 12:50:56,852 [c.test] INFO 10.0.0.2:59088 closing: client closed the connection
+reference-1   | 2026-12-18 12:50:56,852 [c.test] INFO 10.0.0.2:59088 disconnected
+reference-1   | 2026-12-18 12:50:56,862 [c.test] INFO 10.0.0.20:55960 [carol@c.test] FETCH -> 200
+reference-1   | 2026-12-18 12:50:56,877 [c.test] INFO 10.0.0.20:55960 [carol@c.test] FETCH -> 200
+reference-1   | 2026-12-18 12:50:56,878 [c.test] INFO 10.0.0.20:55960 [carol@c.test] FETCH sent 1 attachment(s) of 2f9754fe-9df5-4bee-be29-ca174eddc1d4
+reference-1   | 2026-12-18 12:50:56,882 [c.test] INFO query a.test MX -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:50:56,883 [c.test] INFO query mail.a.test A -> rcode 0, 1 answer(s) (attempt 1)
+reference-1   | 2026-12-18 12:50:56,884 [c.test] INFO relaying c14974d7-3438-4ae7-8e33-3e192f21921b to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:50:56,896 [c.test] INFO relay of c14974d7-3438-4ae7-8e33-3e192f21921b accepted by mail.a.test
+reference-1   | 2026-12-18 12:50:56,897 [c.test] INFO 10.0.0.20:55960 [carol@c.test] SEND -> 200
+reference-1   | 2026-12-18 12:50:56,898 [c.test] INFO 10.0.0.20:55960 [carol@c.test] SEND -> 202
+reference-1   | 2026-12-18 12:50:56,900 [c.test] INFO 10.0.0.20:55960 SEND 5db64e71-e065-4884-87a8-0c3dfd9a5e9e: received 1 attachment(s), 200000 bytes, hashes OK
+reference-1   | 2026-12-18 12:50:56,900 [c.test] INFO cache hit a.test MX
+reference-1   | 2026-12-18 12:50:56,900 [c.test] INFO cache hit mail.a.test A
+reference-1   | 2026-12-18 12:50:56,900 [c.test] INFO relaying 5db64e71-e065-4884-87a8-0c3dfd9a5e9e to mail.a.test (10.0.0.2:2525)
+reference-1   | 2026-12-18 12:50:56,918 [c.test] INFO relay of 5db64e71-e065-4884-87a8-0c3dfd9a5e9e accepted by mail.a.test
+reference-1   | 2026-12-18 12:50:56,919 [c.test] INFO 10.0.0.20:55960 [carol@c.test] SEND -> 200
+reference-1   | 2026-12-18 12:50:56,942 [c.test] INFO 10.0.0.20:55960 closing: client closed the connection
+reference-1   | 2026-12-18 12:50:56,942 [c.test] INFO 10.0.0.20:55960 disconnected
+mail-a-1      | 2026-12-18 12:38:32,670 INFO mailserver: mail server for a.test listening on 0.0.0.0:2525 (data=/data)
+mail-b-1      | 2026-12-18 12:38:32,979 INFO mailserver: mail server for b.test listening on 0.0.0.0:2525 (data=/data)
+mail-a-1      | 2026-12-18 12:38:40,129 INFO mailserver: connection opened 10.0.0.20:52644
+mail-b-1      | 2026-12-18 12:40:44,891 INFO mailserver: connection opened 10.0.0.20:54652
+mail-b-1      | 2026-12-18 12:40:44,892 INFO mailserver: 10.0.0.20:54652 register bench_bob: name taken
+mail-b-1      | 2026-12-18 12:40:44,945 INFO mailserver: 10.0.0.20:54652 user=bench_bob logged in as bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:44,958 INFO mailserver: connection opened 10.0.0.2:42606
+mail-a-1      | 2026-12-18 12:38:40,130 INFO mailserver: 10.0.0.20:52644 register alice: name taken
+mail-b-1      | 2026-12-18 12:40:44,958 INFO mailserver: 10.0.0.2:42606 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:44,971 INFO mailserver: 10.0.0.2:42606 peer=a.test RELAY 5c2233ea-d689-4efe-b977-8a6b5a7a206c from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:44,972 WARNING mailserver: 10.0.0.2:42606 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:44,972 INFO mailserver: connection closed 10.0.0.2:42606 peer=a.test
+mail-b-1      | 2026-12-18 12:40:45,043 INFO mailserver: 10.0.0.20:54652 user=bench_bob fetched 5c2233ea-d689-4efe-b977-8a6b5a7a206c (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:45,079 INFO mailserver: 10.0.0.20:54652 user=bench_bob deleted 5c2233ea-d689-4efe-b977-8a6b5a7a206c
+mail-b-1      | 2026-12-18 12:40:45,093 INFO mailserver: connection opened 10.0.0.2:42614
+mail-b-1      | 2026-12-18 12:40:45,093 INFO mailserver: 10.0.0.2:42614 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:45,116 INFO mailserver: 10.0.0.2:42614 peer=a.test RELAY 16956c23-49a9-4e51-8dbd-3f856932cc13 from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:45,116 WARNING mailserver: 10.0.0.2:42614 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:45,117 INFO mailserver: connection closed 10.0.0.2:42614 peer=a.test
+mail-b-1      | 2026-12-18 12:40:45,124 INFO mailserver: 10.0.0.20:54652 user=bench_bob fetched 16956c23-49a9-4e51-8dbd-3f856932cc13 (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:45,137 INFO mailserver: 10.0.0.20:54652 user=bench_bob deleted 16956c23-49a9-4e51-8dbd-3f856932cc13
+mail-b-1      | 2026-12-18 12:40:45,150 INFO mailserver: connection opened 10.0.0.2:42616
+mail-b-1      | 2026-12-18 12:40:45,150 INFO mailserver: 10.0.0.2:42616 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:45,163 INFO mailserver: 10.0.0.2:42616 peer=a.test RELAY 4c07b2c9-aaa8-41be-b061-278d05fb3072 from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:45,164 WARNING mailserver: 10.0.0.2:42616 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:45,164 INFO mailserver: connection closed 10.0.0.2:42616 peer=a.test
+mail-b-1      | 2026-12-18 12:40:45,170 INFO mailserver: 10.0.0.20:54652 user=bench_bob fetched 4c07b2c9-aaa8-41be-b061-278d05fb3072 (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:45,184 INFO mailserver: 10.0.0.20:54652 user=bench_bob deleted 4c07b2c9-aaa8-41be-b061-278d05fb3072
+mail-b-1      | 2026-12-18 12:40:45,195 INFO mailserver: connection opened 10.0.0.2:42622
+mail-b-1      | 2026-12-18 12:40:45,196 INFO mailserver: 10.0.0.2:42622 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:45,210 INFO mailserver: 10.0.0.2:42622 peer=a.test RELAY cc5bebb3-9698-4fca-aa98-3629ed169452 from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:45,211 WARNING mailserver: 10.0.0.2:42622 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:45,211 INFO mailserver: connection closed 10.0.0.2:42622 peer=a.test
+mail-b-1      | 2026-12-18 12:40:45,218 INFO mailserver: 10.0.0.20:54652 user=bench_bob fetched cc5bebb3-9698-4fca-aa98-3629ed169452 (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:45,229 INFO mailserver: 10.0.0.20:54652 user=bench_bob deleted cc5bebb3-9698-4fca-aa98-3629ed169452
+mail-b-1      | 2026-12-18 12:40:45,239 INFO mailserver: connection opened 10.0.0.2:42638
+mail-b-1      | 2026-12-18 12:40:45,239 INFO mailserver: 10.0.0.2:42638 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:45,246 INFO mailserver: 10.0.0.2:42638 peer=a.test RELAY d3bc90c2-4f5a-45ff-b62f-a3e666fa968b from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:45,247 WARNING mailserver: 10.0.0.2:42638 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:45,247 INFO mailserver: connection closed 10.0.0.2:42638 peer=a.test
+mail-b-1      | 2026-12-18 12:40:45,251 INFO mailserver: 10.0.0.20:54652 user=bench_bob fetched d3bc90c2-4f5a-45ff-b62f-a3e666fa968b (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:45,268 INFO mailserver: 10.0.0.20:54652 user=bench_bob deleted d3bc90c2-4f5a-45ff-b62f-a3e666fa968b
+mail-b-1      | 2026-12-18 12:40:45,269 WARNING mailserver: 10.0.0.20:54652 user=bench_bob connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:45,269 INFO mailserver: connection closed 10.0.0.20:54652 user=bench_bob
+mail-b-1      | 2026-12-18 12:40:53,364 INFO mailserver: connection opened 10.0.0.20:54658
+mail-b-1      | 2026-12-18 12:40:53,364 INFO mailserver: 10.0.0.20:54658 register bench_bob: name taken
+mail-b-1      | 2026-12-18 12:40:53,421 INFO mailserver: 10.0.0.20:54658 user=bench_bob logged in as bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:53,626 INFO mailserver: connection opened 10.0.0.2:45216
+mail-a-1      | 2026-12-18 12:38:40,184 INFO mailserver: 10.0.0.20:52644 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:38:40,351 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-a-1      | 2026-12-18 12:38:40,368 INFO mailserver: 10.0.0.20:52644 user=alice SEND 90f5c639-9264-4408-a4a9-960dde6a3fed -> carol@c.test delivered (0 attachment(s))
+mail-a-1      | 2026-12-18 12:38:40,369 INFO mailserver.dns: DNS cache hit c.test MX
+mail-a-1      | 2026-12-18 12:38:40,370 INFO mailserver.dns: DNS cache hit mail.c.test A
+mail-a-1      | 2026-12-18 12:38:40,370 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-a-1      | 2026-12-18 12:38:40,380 INFO mailserver: 10.0.0.20:52644 user=alice SEND 7c524404-4c93-4024-9e0f-6fe36f17fd81 -> carol@c.test delivered (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:53,626 INFO mailserver: 10.0.0.2:45216 peer=a.test HELLO from domain a.test
+mail-a-1      | 2026-12-18 12:38:40,451 INFO mailserver: connection opened 10.0.0.4:41326
+mail-b-1      | 2026-12-18 12:40:53,817 INFO mailserver: 10.0.0.2:45216 peer=a.test RELAY 2a965dd0-87fc-40e6-9d31-14164874952f from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:53,838 WARNING mailserver: 10.0.0.2:45216 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:53,838 INFO mailserver: connection closed 10.0.0.2:45216 peer=a.test
+mail-a-1      | 2026-12-18 12:38:40,452 INFO mailserver: 10.0.0.4:41326 peer=c.test HELLO from domain c.test
+mail-b-1      | 2026-12-18 12:40:53,902 INFO mailserver: 10.0.0.20:54658 user=bench_bob fetched 2a965dd0-87fc-40e6-9d31-14164874952f (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:53,953 INFO mailserver: 10.0.0.20:54658 user=bench_bob deleted 2a965dd0-87fc-40e6-9d31-14164874952f
+mail-b-1      | 2026-12-18 12:40:54,031 INFO mailserver: connection opened 10.0.0.2:45218
+mail-b-1      | 2026-12-18 12:40:54,031 INFO mailserver: 10.0.0.2:45218 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:40:54,653 INFO mailserver: 10.0.0.2:45218 peer=a.test RELAY 953fe06c-5b06-4890-9ac8-dd701036c33e from bench_alice@a.test stored for bench_bob@b.test
+mail-a-1      | 2026-12-18 12:38:40,462 INFO mailserver: 10.0.0.4:41326 peer=c.test RELAY 480a44e9-76e2-409b-b86d-2eac6f658518 from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:38:40,465 INFO mailserver: connection closed 10.0.0.4:41326 peer=c.test
+mail-a-1      | 2026-12-18 12:38:40,485 INFO mailserver: connection opened 10.0.0.4:41338
+mail-a-1      | 2026-12-18 12:38:40,486 INFO mailserver: 10.0.0.4:41338 peer=c.test HELLO from domain c.test
+mail-a-1      | 2026-12-18 12:38:40,499 INFO mailserver: 10.0.0.4:41338 peer=c.test RELAY 8cbb6349-63b6-4362-91d5-40905b181c71 from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:38:40,501 INFO mailserver: connection closed 10.0.0.4:41338 peer=c.test
+mail-b-1      | 2026-12-18 12:40:54,674 WARNING mailserver: 10.0.0.2:45218 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:54,674 INFO mailserver: connection closed 10.0.0.2:45218 peer=a.test
+mail-a-1      | 2026-12-18 12:38:40,503 INFO mailserver: 10.0.0.20:52644 user=alice fetched dfc095cc-b54f-472f-a54f-ac71a02b2f0d (0 attachment(s))
+mail-a-1      | 2026-12-18 12:38:40,509 INFO mailserver: 10.0.0.20:52644 user=alice fetched af0bd37b-2f57-4706-bf73-5bd0296c9ae5 (1 attachment(s))
+mail-a-1      | 2026-12-18 12:38:40,516 INFO mailserver: 10.0.0.20:52644 user=alice fetched 480a44e9-76e2-409b-b86d-2eac6f658518 (0 attachment(s))
+mail-a-1      | 2026-12-18 12:38:40,521 INFO mailserver: 10.0.0.20:52644 user=alice fetched 8cbb6349-63b6-4362-91d5-40905b181c71 (1 attachment(s))
+mail-a-1      | 2026-12-18 12:38:40,523 WARNING mailserver: 10.0.0.20:52644 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:38:40,523 INFO mailserver: connection closed 10.0.0.20:52644 user=alice
+mail-b-1      | 2026-12-18 12:40:54,710 INFO mailserver: 10.0.0.20:54658 user=bench_bob fetched 953fe06c-5b06-4890-9ac8-dd701036c33e (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:26,000 INFO mailserver: connection opened 10.0.0.20:58888
+mail-b-1      | 2026-12-18 12:40:54,742 INFO mailserver: 10.0.0.20:54658 user=bench_bob deleted 953fe06c-5b06-4890-9ac8-dd701036c33e
+mail-a-1      | 2026-12-18 12:40:26,000 INFO mailserver: 10.0.0.20:58888 register alice: name taken
+mail-b-1      | 2026-12-18 12:40:54,825 INFO mailserver: connection opened 10.0.0.2:45234
+mail-a-1      | 2026-12-18 12:40:26,062 INFO mailserver: 10.0.0.20:58888 user=alice logged in as alice@a.test
+mail-b-1      | 2026-12-18 12:40:54,825 INFO mailserver: 10.0.0.2:45234 peer=a.test HELLO from domain a.test
+mail-a-1      | 2026-12-18 12:40:26,150 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-a-1      | 2026-12-18 12:40:26,167 INFO mailserver: 10.0.0.20:58888 user=alice SEND 209717ec-4f6e-4641-9787-030014b727e3 -> carol@c.test delivered (0 attachment(s))
+mail-b-1      | 2026-12-18 12:40:55,018 INFO mailserver: 10.0.0.2:45234 peer=a.test RELAY 99c01ce3-4966-4dc6-ab1b-983b425f3b2b from bench_alice@a.test stored for bench_bob@b.test
+mail-b-1      | 2026-12-18 12:40:55,039 WARNING mailserver: 10.0.0.2:45234 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:55,039 INFO mailserver: connection closed 10.0.0.2:45234 peer=a.test
+mail-a-1      | 2026-12-18 12:40:26,169 INFO mailserver.dns: DNS cache hit c.test MX
+mail-a-1      | 2026-12-18 12:40:26,169 INFO mailserver.dns: DNS cache hit mail.c.test A
+mail-a-1      | 2026-12-18 12:40:26,169 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-b-1      | 2026-12-18 12:40:55,055 INFO mailserver: 10.0.0.20:54658 user=bench_bob fetched 99c01ce3-4966-4dc6-ab1b-983b425f3b2b (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:26,182 INFO mailserver: 10.0.0.20:58888 user=alice SEND e0dc21ba-fcf0-429d-9a21-3bc5286c276e -> carol@c.test delivered (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:55,086 INFO mailserver: 10.0.0.20:54658 user=bench_bob deleted 99c01ce3-4966-4dc6-ab1b-983b425f3b2b
+mail-b-1      | 2026-12-18 12:40:55,153 INFO mailserver: connection opened 10.0.0.2:45240
+mail-b-1      | 2026-12-18 12:40:55,154 INFO mailserver: 10.0.0.2:45240 peer=a.test HELLO from domain a.test
+mail-a-1      | 2026-12-18 12:40:26,199 INFO mailserver: connection opened 10.0.0.4:44858
+mail-b-1      | 2026-12-18 12:40:55,427 INFO mailserver: 10.0.0.2:45240 peer=a.test RELAY 6d249a56-56dd-4f71-a7c7-357b68282a61 from bench_alice@a.test stored for bench_bob@b.test
+mail-a-1      | 2026-12-18 12:40:26,200 INFO mailserver: 10.0.0.4:44858 peer=c.test HELLO from domain c.test
+mail-b-1      | 2026-12-18 12:40:55,447 WARNING mailserver: 10.0.0.2:45240 peer=a.test connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:26,229 INFO mailserver: 10.0.0.4:44858 peer=c.test RELAY bf035c46-96d8-44fc-a658-6c37ab2dc7eb from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:40:26,231 INFO mailserver: connection closed 10.0.0.4:44858 peer=c.test
+mail-b-1      | 2026-12-18 12:40:55,448 INFO mailserver: connection closed 10.0.0.2:45240 peer=a.test
+mail-b-1      | 2026-12-18 12:40:55,691 INFO mailserver: 10.0.0.20:54658 user=bench_bob fetched 6d249a56-56dd-4f71-a7c7-357b68282a61 (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:26,246 INFO mailserver: connection opened 10.0.0.4:44874
+mail-a-1      | 2026-12-18 12:40:26,247 INFO mailserver: 10.0.0.4:44874 peer=c.test HELLO from domain c.test
+mail-a-1      | 2026-12-18 12:40:26,260 INFO mailserver: 10.0.0.4:44874 peer=c.test RELAY 6dafc034-1bd0-406c-8cd3-5fe02dbe3937 from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:40:26,262 INFO mailserver: connection closed 10.0.0.4:44874 peer=c.test
+mail-a-1      | 2026-12-18 12:40:26,269 INFO mailserver: 10.0.0.20:58888 user=alice fetched bf035c46-96d8-44fc-a658-6c37ab2dc7eb (0 attachment(s))
+mail-b-1      | 2026-12-18 12:40:55,721 INFO mailserver: 10.0.0.20:54658 user=bench_bob deleted 6d249a56-56dd-4f71-a7c7-357b68282a61
+mail-a-1      | 2026-12-18 12:40:26,302 INFO mailserver: 10.0.0.20:58888 user=alice fetched 6dafc034-1bd0-406c-8cd3-5fe02dbe3937 (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:55,789 INFO mailserver: connection opened 10.0.0.2:45254
+mail-a-1      | 2026-12-18 12:40:26,304 WARNING mailserver: 10.0.0.20:58888 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:26,305 INFO mailserver: connection closed 10.0.0.20:58888 user=alice
+mail-a-1      | 2026-12-18 12:40:44,825 INFO mailserver: connection opened 10.0.0.20:43154
+mail-a-1      | 2026-12-18 12:40:44,825 INFO mailserver: 10.0.0.20:43154 register bench_alice: name taken
+mail-a-1      | 2026-12-18 12:40:44,878 INFO mailserver: 10.0.0.20:43154 user=bench_alice logged in as bench_alice@a.test
+mail-a-1      | 2026-12-18 12:40:44,951 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:44,972 INFO mailserver: 10.0.0.20:43154 user=bench_alice SEND 5c2233ea-d689-4efe-b977-8a6b5a7a206c -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:45,085 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:40:45,085 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:45,085 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:45,116 INFO mailserver: 10.0.0.20:43154 user=bench_alice SEND 16956c23-49a9-4e51-8dbd-3f856932cc13 -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:45,143 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:40:45,143 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:45,143 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:45,164 INFO mailserver: 10.0.0.20:43154 user=bench_alice SEND 4c07b2c9-aaa8-41be-b061-278d05fb3072 -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:45,189 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:40:45,189 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:45,189 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:45,211 INFO mailserver: 10.0.0.20:43154 user=bench_alice SEND cc5bebb3-9698-4fca-aa98-3629ed169452 -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:45,233 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:40:45,233 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:45,233 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-b-1      | 2026-12-18 12:40:55,790 INFO mailserver: 10.0.0.2:45254 peer=a.test HELLO from domain a.test
+mail-a-1      | 2026-12-18 12:40:45,246 INFO mailserver: 10.0.0.20:43154 user=bench_alice SEND d3bc90c2-4f5a-45ff-b62f-a3e666fa968b -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:45,269 WARNING mailserver: 10.0.0.20:43154 user=bench_alice connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:40:56,647 INFO mailserver: 10.0.0.2:45254 peer=a.test RELAY 238d6855-7e48-4e18-804d-a653bed80a7b from bench_alice@a.test stored for bench_bob@b.test
+mail-a-1      | 2026-12-18 12:40:45,269 INFO mailserver: connection closed 10.0.0.20:43154 user=bench_alice
+mail-b-1      | 2026-12-18 12:40:56,668 WARNING mailserver: 10.0.0.2:45254 peer=a.test connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:53,275 INFO mailserver: connection opened 10.0.0.20:43170
+mail-b-1      | 2026-12-18 12:40:56,669 INFO mailserver: connection closed 10.0.0.2:45254 peer=a.test
+mail-b-1      | 2026-12-18 12:40:56,686 INFO mailserver: 10.0.0.20:54658 user=bench_bob fetched 238d6855-7e48-4e18-804d-a653bed80a7b (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:53,275 INFO mailserver: 10.0.0.20:43170 register bench_alice: name taken
+mail-a-1      | 2026-12-18 12:40:53,332 INFO mailserver: 10.0.0.20:43170 user=bench_alice logged in as bench_alice@a.test
+mail-b-1      | 2026-12-18 12:40:56,742 INFO mailserver: 10.0.0.20:54658 user=bench_bob deleted 238d6855-7e48-4e18-804d-a653bed80a7b
+mail-a-1      | 2026-12-18 12:40:53,434 INFO mailserver.dns: DNS cache hit b.test MX
+mail-b-1      | 2026-12-18 12:40:56,754 WARNING mailserver: 10.0.0.20:54658 user=bench_bob connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:53,434 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:53,434 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:53,828 INFO mailserver: 10.0.0.20:43170 user=bench_alice SEND 2a965dd0-87fc-40e6-9d31-14164874952f -> bench_bob@b.test delivered (1 attachment(s))
+mail-b-1      | 2026-12-18 12:40:56,754 INFO mailserver: connection closed 10.0.0.20:54658 user=bench_bob
+mail-a-1      | 2026-12-18 12:40:53,967 INFO mailserver.dns: DNS cache hit b.test MX
+mail-b-1      | 2026-12-18 12:41:35,262 INFO mailserver: mail server for b.test listening on 0.0.0.0:2525 (data=/data)
+mail-b-1      | 2026-12-18 12:41:38,736 INFO mailserver: connection opened 10.0.0.2:55480
+mail-a-1      | 2026-12-18 12:40:53,967 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:53,967 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-b-1      | 2026-12-18 12:41:38,737 INFO mailserver: 10.0.0.2:55480 peer=a.test HELLO from domain a.test
+mail-a-1      | 2026-12-18 12:40:54,664 INFO mailserver: 10.0.0.20:43170 user=bench_alice SEND 953fe06c-5b06-4890-9ac8-dd701036c33e -> bench_bob@b.test delivered (1 attachment(s))
+mail-b-1      | 2026-12-18 12:41:38,745 INFO mailserver: 10.0.0.2:55480 peer=a.test RELAY d678b440-1bc4-40df-97ca-9c30f646af1b from alice@a.test stored for bob@b.test
+mail-a-1      | 2026-12-18 12:40:54,758 INFO mailserver.dns: DNS cache hit b.test MX
+mail-b-1      | 2026-12-18 12:41:38,745 WARNING mailserver: 10.0.0.2:55480 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:41:38,745 INFO mailserver: connection closed 10.0.0.2:55480 peer=a.test
+mail-b-1      | 2026-12-18 12:43:14,794 INFO mailserver: connection opened 10.0.0.20:58010
+mail-b-1      | 2026-12-18 12:43:14,795 INFO mailserver: 10.0.0.20:58010 register bob: name taken
+mail-b-1      | 2026-12-18 12:43:14,850 INFO mailserver: 10.0.0.20:58010 user=bob logged in as bob@b.test
+mail-b-1      | 2026-12-18 12:43:14,851 WARNING mailserver: 10.0.0.20:58010 user=bob connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:54,758 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:54,758 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:55,029 INFO mailserver: 10.0.0.20:43170 user=bench_alice SEND 99c01ce3-4966-4dc6-ab1b-983b425f3b2b -> bench_bob@b.test delivered (1 attachment(s))
+mail-b-1      | 2026-12-18 12:43:14,851 INFO mailserver: connection closed 10.0.0.20:58010 user=bob
+mail-a-1      | 2026-12-18 12:40:55,100 INFO mailserver.dns: DNS cache hit b.test MX
+mail-b-1      | 2026-12-18 12:43:28,875 INFO mailserver: mail server for b.test listening on 0.0.0.0:2525 (data=/data)
+mail-a-1      | 2026-12-18 12:40:55,100 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:55,100 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-b-1      | 2026-12-18 12:43:31,897 INFO mailserver: connection opened 10.0.0.2:37974
+mail-b-1      | 2026-12-18 12:43:31,897 INFO mailserver: 10.0.0.2:37974 peer=a.test HELLO from domain a.test
+mail-b-1      | 2026-12-18 12:43:31,902 INFO mailserver: 10.0.0.2:37974 peer=a.test RELAY 19dfd83c-012e-4255-a89e-d57a19195e99 from alice@a.test stored for bob@b.test
+mail-b-1      | 2026-12-18 12:43:31,902 WARNING mailserver: 10.0.0.2:37974 peer=a.test connection lost: Connection closed
+mail-b-1      | 2026-12-18 12:43:31,902 INFO mailserver: connection closed 10.0.0.2:37974 peer=a.test
+mail-a-1      | 2026-12-18 12:40:55,437 INFO mailserver: 10.0.0.20:43170 user=bench_alice SEND 6d249a56-56dd-4f71-a7c7-357b68282a61 -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:55,735 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:40:55,735 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:40:55,735 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:40:56,658 INFO mailserver: 10.0.0.20:43170 user=bench_alice SEND 238d6855-7e48-4e18-804d-a653bed80a7b -> bench_bob@b.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:40:56,754 WARNING mailserver: 10.0.0.20:43170 user=bench_alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:40:56,754 INFO mailserver: connection closed 10.0.0.20:43170 user=bench_alice
+mail-a-1      | 2026-12-18 12:41:24,311 INFO mailserver: connection opened 10.0.0.20:39968
+mail-a-1      | 2026-12-18 12:41:24,312 INFO mailserver: 10.0.0.20:39968 register alice: name taken
+mail-a-1      | 2026-12-18 12:41:24,359 INFO mailserver: 10.0.0.20:39968 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:41:24,362 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:41:34,373 ERROR mailserver: relay of e7c3bf96-3f2b-40ca-a0b1-b08a8f026e60 to 10.0.0.3 failed: timed out
+mail-a-1      | 2026-12-18 12:41:34,373 WARNING mailserver: 10.0.0.20:39968 user=alice SEND e7c3bf96-3f2b-40ca-a0b1-b08a8f026e60 -> bob@b.test failed: 451 Destination server unreachable or did not answer (timed out)
+mail-a-1      | 2026-12-18 12:41:34,380 WARNING mailserver: 10.0.0.20:39968 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:41:34,381 INFO mailserver: connection closed 10.0.0.20:39968 user=alice
+mail-a-1      | 2026-12-18 12:41:38,689 INFO mailserver: connection opened 10.0.0.20:53510
+mail-a-1      | 2026-12-18 12:41:38,735 INFO mailserver: 10.0.0.20:53510 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:41:38,735 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:41:38,736 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:41:38,736 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:41:38,745 INFO mailserver: 10.0.0.20:53510 user=alice SEND d678b440-1bc4-40df-97ca-9c30f646af1b -> bob@b.test delivered (0 attachment(s))
+mail-a-1      | 2026-12-18 12:41:38,748 WARNING mailserver: 10.0.0.20:53510 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:41:38,748 INFO mailserver: connection closed 10.0.0.20:53510 user=alice
+mail-a-1      | 2026-12-18 12:43:16,915 INFO mailserver: connection opened 10.0.0.20:54738
+mail-a-1      | 2026-12-18 12:43:16,916 INFO mailserver: 10.0.0.20:54738 register alice: name taken
+mail-a-1      | 2026-12-18 12:43:16,962 INFO mailserver: 10.0.0.20:54738 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:43:16,965 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:43:26,976 ERROR mailserver: relay of 19dfd83c-012e-4255-a89e-d57a19195e99 to 10.0.0.3 failed: timed out
+mail-a-1      | 2026-12-18 12:43:26,976 WARNING mailserver: 10.0.0.20:54738 user=alice SEND 19dfd83c-012e-4255-a89e-d57a19195e99 -> bob@b.test failed: 451 Destination server unreachable or did not answer (timed out)
+mail-a-1      | 2026-12-18 12:43:26,976 WARNING mailserver: 10.0.0.20:54738 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:43:26,976 INFO mailserver: connection closed 10.0.0.20:54738 user=alice
+mail-a-1      | 2026-12-18 12:43:31,850 INFO mailserver: connection opened 10.0.0.20:33822
+mail-a-1      | 2026-12-18 12:43:31,894 INFO mailserver: 10.0.0.20:33822 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:43:31,895 INFO mailserver.dns: DNS cache hit b.test MX
+mail-a-1      | 2026-12-18 12:43:31,895 INFO mailserver.dns: DNS cache hit mail.b.test A
+mail-a-1      | 2026-12-18 12:43:31,895 INFO mailserver.dns: resolved b.test -> MX mail.b.test -> 10.0.0.3
+mail-a-1      | 2026-12-18 12:43:31,902 INFO mailserver: 10.0.0.20:33822 user=alice SEND 19dfd83c-012e-4255-a89e-d57a19195e99 -> bob@b.test delivered (0 attachment(s))
+mail-a-1      | 2026-12-18 12:43:31,903 WARNING mailserver: 10.0.0.20:33822 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:43:31,903 INFO mailserver: connection closed 10.0.0.20:33822 user=alice
+mail-a-1      | 2026-12-18 12:50:56,691 INFO mailserver: connection opened 10.0.0.20:45606
+mail-a-1      | 2026-12-18 12:50:56,692 INFO mailserver: 10.0.0.20:45606 register alice: name taken
+mail-a-1      | 2026-12-18 12:50:56,744 INFO mailserver: 10.0.0.20:45606 user=alice logged in as alice@a.test
+mail-a-1      | 2026-12-18 12:50:56,794 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-a-1      | 2026-12-18 12:50:56,823 INFO mailserver: 10.0.0.20:45606 user=alice SEND 861b23e1-91ac-40d8-87d6-64cd039dc017 -> carol@c.test delivered (0 attachment(s))
+mail-a-1      | 2026-12-18 12:50:56,825 INFO mailserver.dns: DNS cache hit c.test MX
+mail-a-1      | 2026-12-18 12:50:56,825 INFO mailserver.dns: DNS cache hit mail.c.test A
+mail-a-1      | 2026-12-18 12:50:56,825 INFO mailserver.dns: resolved c.test -> MX mail.c.test -> 10.0.0.4
+mail-a-1      | 2026-12-18 12:50:56,852 INFO mailserver: 10.0.0.20:45606 user=alice SEND 2f9754fe-9df5-4bee-be29-ca174eddc1d4 -> carol@c.test delivered (1 attachment(s))
+mail-a-1      | 2026-12-18 12:50:56,885 INFO mailserver: connection opened 10.0.0.4:33566
+mail-a-1      | 2026-12-18 12:50:56,885 INFO mailserver: 10.0.0.4:33566 peer=c.test HELLO from domain c.test
+mail-a-1      | 2026-12-18 12:50:56,896 INFO mailserver: 10.0.0.4:33566 peer=c.test RELAY c14974d7-3438-4ae7-8e33-3e192f21921b from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:50:56,897 INFO mailserver: connection closed 10.0.0.4:33566 peer=c.test
+mail-a-1      | 2026-12-18 12:50:56,900 INFO mailserver: connection opened 10.0.0.4:33578
+mail-a-1      | 2026-12-18 12:50:56,901 INFO mailserver: 10.0.0.4:33578 peer=c.test HELLO from domain c.test
+mail-a-1      | 2026-12-18 12:50:56,917 INFO mailserver: 10.0.0.4:33578 peer=c.test RELAY 5db64e71-e065-4884-87a8-0c3dfd9a5e9e from carol@c.test stored for alice@a.test
+mail-a-1      | 2026-12-18 12:50:56,919 INFO mailserver: connection closed 10.0.0.4:33578 peer=c.test
+mail-a-1      | 2026-12-18 12:50:56,929 INFO mailserver: 10.0.0.20:45606 user=alice fetched c14974d7-3438-4ae7-8e33-3e192f21921b (0 attachment(s))
+mail-a-1      | 2026-12-18 12:50:56,940 INFO mailserver: 10.0.0.20:45606 user=alice fetched 5db64e71-e065-4884-87a8-0c3dfd9a5e9e (1 attachment(s))
+mail-a-1      | 2026-12-18 12:50:56,942 WARNING mailserver: 10.0.0.20:45606 user=alice connection lost: Connection closed
+mail-a-1      | 2026-12-18 12:50:56,942 INFO mailserver: connection closed 10.0.0.20:45606 user=alice
