@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+downloads/
+data/
+*.part
+.venv/
+results/
+.git
