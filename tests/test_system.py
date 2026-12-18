@@ -19,7 +19,7 @@ from client.client import ClientError, MiniMailClient
 from common.protocol import encode_message, recv_message, send_message, split_address
 from mailserver.dns_client import Resolver, DnsError, _encode_name
 from mailserver.server import MailServer
-from nameserver.server import NameServer
+from nameserver.server import NameServer, load_zone
 
 A_IP, B_IP, NS_IP, NS_PORT = "127.0.0.2", "127.0.0.3", "127.0.0.1", 5353
 
@@ -40,6 +40,20 @@ class DnsNameEncoding(unittest.TestCase):
                      ".".join(["a" * 63] * 4)):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 _encode_name(name)
+
+
+class ZoneValidation(unittest.TestCase):
+    def test_zone_loader_ignores_invalid_owner_and_mx_names(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "zones.txt")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("good.test A 30 192.0.2.1\n")
+                fh.write("bad..test A 30 192.0.2.2\n")
+                fh.write("mail.test MX 30 10 bad_host.test\n")
+            zone = load_zone(path)
+        self.assertIn(("good.test", "A"), zone)
+        self.assertNotIn(("bad..test", "A"), zone)
+        self.assertNotIn(("mail.test", "MX"), zone)
 
 
 def raw_conn(ip):

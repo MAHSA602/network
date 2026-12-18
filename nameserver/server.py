@@ -8,6 +8,7 @@ Configuration (environment variables):
 import ipaddress
 import logging
 import os
+import re
 import socket
 import struct
 import sys
@@ -27,6 +28,22 @@ def norm(name):
     return name.strip().rstrip(".").lower()
 
 
+def _valid_dns_name(name):
+    if not isinstance(name, str) or not name:
+        return False
+    name = name.lower()
+    if name.endswith("."):
+        name = name[:-1]
+    try:
+        if len(name.encode("ascii")) > 253:
+            return False
+    except UnicodeEncodeError:
+        return False
+    return all(0 < len(label) <= 63 and
+               re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", label)
+               for label in name.split("."))
+
+
 def load_zone(path):
     """Parse zones.txt -> {(name, 'A'|'MX'): [{'ttl': int, 'value': [..]}]}."""
     records = {}
@@ -42,6 +59,8 @@ def load_zone(path):
             name, kind, ttl, *value = parts
             kind = kind.upper()
             try:
+                if not _valid_dns_name(name):
+                    raise ValueError("invalid DNS name")
                 ttl = int(ttl)
                 if ttl < 0:
                     raise ValueError("negative ttl")
@@ -55,6 +74,8 @@ def load_zone(path):
                     pref = int(value[0])
                     if not 0 <= pref <= 65535:
                         raise ValueError("bad preference")
+                    if not _valid_dns_name(value[1]):
+                        raise ValueError("invalid MX host")
                     value = [str(pref), norm(value[1])]
                 else:
                     raise ValueError("unsupported record type %s" % kind)
