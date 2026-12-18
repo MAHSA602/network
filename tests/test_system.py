@@ -16,12 +16,21 @@ import unittest
 import uuid
 
 from client.client import ClientError, MiniMailClient
-from common.protocol import encode_message, recv_message, send_message
+from common.protocol import encode_message, recv_message, send_message, split_address
 from mailserver.dns_client import Resolver, DnsError
 from mailserver.server import MailServer
 from nameserver.server import NameServer
 
 A_IP, B_IP, NS_IP, NS_PORT = "127.0.0.2", "127.0.0.3", "127.0.0.1", 5353
+
+
+class AddressValidation(unittest.TestCase):
+    def test_address_requires_valid_dns_labels(self):
+        self.assertEqual(split_address("alice@Example.TEST."), ("alice", "example.test"))
+        for address in ("alice@bad..test", "alice@-bad.test", "alice@bad-.test",
+                        "alice@bad_label.test", "alice@é.test", "alice@" + "a" * 64 + ".test"):
+            with self.subTest(address=address):
+                self.assertIsNone(split_address(address))
 
 
 def raw_conn(ip):
