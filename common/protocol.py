@@ -160,7 +160,20 @@ def split_address(address):
     local, domain = address.split("@")
     if not local or not domain or any(c.isspace() for c in address):
         return None
-    return local, domain.lower().rstrip(".")
+    domain = domain.lower()
+    if domain.endswith("."):
+        domain = domain[:-1]
+    try:
+        if len(domain.encode("ascii")) > 253:
+            return None
+    except UnicodeEncodeError:
+        return None
+    labels = domain.split(".")
+    if any(not label or len(label) > 63 or
+           not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", label)
+           for label in labels):
+        return None
+    return local, domain
 
 
 def parse_attachments(value):
